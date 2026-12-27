@@ -14,7 +14,7 @@ import streamlit as st
 
 from app.ai.quest_generator import QuestGenerationInput, suggest_quest
 from app.config import APP_USER_NAME, CAREER_PATH, LIFE_AREAS
-from app.database.connection import SessionLocal, check_database_connection
+from app.database.connection import SessionLocal, check_database_connection, init_db
 from app.database.models import (
     Mission,
     Quest,
@@ -39,6 +39,8 @@ from scripts.seed_data import seed_initial_data
 
 def get_dashboard_data() -> dict[str, Any]:
     """Load the seeded user, mission, skill rows, and quests for the main dashboard."""
+    init_db()
+
     with SessionLocal() as session:
         user = session.query(User).filter(User.name == APP_USER_NAME).first()
         if user is None:

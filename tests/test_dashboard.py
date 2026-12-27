@@ -11,6 +11,14 @@ def test_dashboard_module_exports_core_data_loader() -> None:
     assert callable(dashboard.get_dashboard_data)
 
 
+def test_get_dashboard_data_initializes_and_loads_seeded_state() -> None:
+    data = dashboard.get_dashboard_data()
+
+    assert data["user"].name == APP_USER_NAME
+    assert data["mission"] is not None
+    assert len(data["user_skills"]) >= 1
+
+
 def test_get_user_skills_eager_loads_skill_relationship() -> None:
     seed_initial_data()
 

@@ -1,4 +1,6 @@
-# Life System Panel
+<h1 align="center">
+  Life System Panel
+</h1>
 
 Life System Panel is a Phase 1 personal development dashboard inspired by RPG progression systems. It combines a PostgreSQL-backed data model with a Streamlit interface for tracking a user’s life areas, skills, quests, and XP progression.
 

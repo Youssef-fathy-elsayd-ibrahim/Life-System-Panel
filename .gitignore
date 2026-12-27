@@ -23,3 +23,8 @@ Thumbs.db
 # Docker volumes
 postgres_data/
 
+# Screenshot assets
+assets/images/*.tmp
+assets/images/*.log
+!assets/images/*.png
+
